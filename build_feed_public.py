@@ -58,7 +58,7 @@ while True:
             price = float(v["price"])
             comp = float(v["compare_at_price"]) if v.get("compare_at_price") else None
             kg = (v.get("grams") or 0) / 1000
-            ship = 10 if kg <= 5 else 18 if kg <= 10 else 30
+            ship = 10 if kg <= 2 else 15 if kg <= 5 else 20 if kg <= 10 else 30
             title = p["title"] if v["title"] == "Default Title" else f"{p['title']} - {v['title']}"
             gtin = clean_gtin((gtin_map.get(str(v["id"])) or {}).get("gtin")) or desc_gtin
             variant_dict = {}
