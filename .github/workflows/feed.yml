@@ -5,11 +5,16 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: update-product-feed
+  cancel-in-progress: false
 jobs:
   feed:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - run: python3 build_feed_public.py
       - run: |
           git config user.name "feed-bot"
